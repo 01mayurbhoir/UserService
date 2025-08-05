@@ -1,0 +1,66 @@
+package com.example.userservice.entities;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.PropertyNamingStrategy;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.*;
+
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class UserInfoDto {
+
+
+    @JsonProperty("event_id")   // <-- Add this annotation for eventId
+    private String eventId;
+
+    @JsonProperty("user_id")  /// this prooerty use because in runtime the value come form auth sercice not get deserialize , the value come form auth infrom of last_name is  not map with the lastName that why we use this
+    @NonNull
+    private String userId;
+
+    @JsonProperty("first_name")
+    @NonNull
+    private String firstName;
+
+    @JsonProperty("last_name")
+    @NonNull
+    private String lastName;
+
+    @JsonProperty("phone_number")
+    @NonNull
+    private Long phoneNumber;
+
+    @JsonProperty("email")
+    @NonNull
+    private String email;
+
+    @JsonProperty("profile_pic")
+    private String profilePic;
+
+    public UserInfo transformToUserInfo(){
+        return  UserInfo.builder()
+                .firstName(firstName)
+                .lastName(lastName)
+                .userId(userId)
+                .email(email)
+                .profilePic(profilePic)
+                .phoneNumber(phoneNumber).build();
+    }
+
+    public UserInfoDto(String userId, String firstName, String lastName, long phoneNumber, String email, String profilePic) {
+        this.userId = userId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.phoneNumber = phoneNumber;
+        this.email = email;
+        this.profilePic = profilePic;
+    }
+}
